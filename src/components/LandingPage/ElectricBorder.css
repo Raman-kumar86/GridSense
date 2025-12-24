@@ -1,0 +1,62 @@
+.electric-border {
+  position: relative;
+  display: block;
+  /* Ensure it takes up space */
+  --electric-border-color: #5227ff;
+  --eb-border-width: 2px;
+}
+
+.eb-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eb-layers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eb-stroke {
+  position: absolute;
+  inset: 0;
+  border: var(--eb-border-width) solid var(--electric-border-color);
+  border-radius: inherit;
+  /* Filter is applied via JS */
+}
+
+.eb-glow-1,
+.eb-glow-2 {
+  position: absolute;
+  inset: 0;
+  border: var(--eb-border-width) solid var(--electric-border-color);
+  border-radius: inherit;
+  filter: blur(5px);
+  opacity: 0.5;
+}
+
+.eb-glow-2 {
+  filter: blur(10px);
+  opacity: 0.3;
+}
+
+.eb-background-glow {
+  position: absolute;
+  inset: 0;
+  background: var(--electric-border-color);
+  filter: blur(40px);
+  opacity: 0.05;
+  border-radius: inherit;
+}
+
+.eb-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}

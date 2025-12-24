@@ -1,0 +1,31 @@
+{
+  "costPredicted": {
+    "total": 185.5,
+    "electricity": 120.4,
+    "gas": 65.1
+  },
+  "changeInCost": {
+    "yesterday": 7.3,
+    "today": 6.2,
+    "decrease": 15.07
+  },
+  "usageEstimate": {
+    "tillNow": 12.3,
+    "predicted": 15.1,
+    "unit": "kWh"
+  },
+  "activeAppliances": [
+    { "name": "Heating & AC", "usage": 1.4, "unit": "kWh" },
+    { "name": "Water Heater", "usage": 2.1, "unit": "kWh" },
+    { "name": "Refrigerator", "usage": 0.8, "unit": "kWh" }
+  ],
+  "energyIntensity": {
+    "current": 45.2,
+    "unit": "W/m²"
+  },
+  "carbonFootprint": {
+    "emission": 23.4,
+    "predicted": 28.7,
+    "unit": "kg CO₂"
+  }
+}

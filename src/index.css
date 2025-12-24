@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #20e3b2;
+  --color-glass-bg: rgba(17, 25, 40, 0.55);
+  --color-glass-bg-light: rgba(30, 58, 95, 0.4);
+  --color-text-primary: #e6efff;
+  --color-text-secondary: #9fb0c7;
+}
+
+/* Global Styles */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply text-[--color-text-primary] font-sans m-0;
+  background: linear-gradient(to bottom right, #0f172a, #1e293b);
+  background-attachment: fixed;
+}
+
+#root {
+  @apply w-full h-full;
+}
+
+/* Glassmorphic custom utilities */
+@layer utilities {
+  .glass {
+    @apply bg-[--color-glass-bg] border border-white/15 rounded-2xl shadow-lg backdrop-blur-md saturate-[1.4];
+  }
+
+  .glass-light {
+    @apply bg-[--color-glass-bg-light] border border-white/15 rounded-xl shadow-md backdrop-blur-sm saturate-[1.2];
+  }
+
+  .glass-card {
+    @apply bg-[--color-glass-bg] border border-white/15 rounded-2xl shadow-xl backdrop-blur-md saturate-[1.4] transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply -translate-y-0.5 shadow-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-br from-[#e6efff] to-[#20e3b2] bg-clip-text text-transparent;
+  }
+}
+
+/* Chart Tooltip Fixes */
+.recharts-tooltip {
+  @apply !bg-transparent !border-none !shadow-none;
+}
+
+.recharts-default-tooltip {
+  @apply !bg-transparent !border-none;
+}
+
+.recharts-tooltip-wrapper {
+  @apply !bg-transparent !z-[1000] !pointer-events-none;
+}
+
+.recharts-tooltip-box {
+  @apply !z-[1001] relative;
+}
+
+/* Fix for Recharts width/height warning */
+.recharts-responsive-container {
+  min-height: 200px; /* Fallback height */
+}
+
+/* App container */
+.app-main {
+  @apply flex flex-col min-h-screen;
+}
+
+/* Page content */
+.page-content {
+  @apply flex flex-col min-h-screen;
+}
+
+/* Chart containers */
+.chart-container {
+  @apply min-h-[240px] flex flex-col box-border;
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 800ms ease both;
+}
+
+.slide-up {
+  animation: slideUp 700ms ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.blur-orb {
+  @apply absolute rounded-full blur-[40px] opacity-60;
+  animation: orbFloat 6s ease-in-out infinite;
+}
+
+/* Segmented Control */
+.segmented-control {
+  @apply bg-white/5 border border-white/10 rounded-3xl p-1 gap-1.5 flex items-center;
+}
+
+.segmented-control button {
+  @apply text-[--color-text-secondary] bg-transparent border-none py-2 px-4 rounded-2xl text-[13px] font-medium cursor-pointer transition-all duration-200;
+}
+
+.segmented-control button.active {
+  @apply text-[--color-text-primary] bg-gradient-to-b from-white/20 to-white/5 border border-white/20 shadow-inner;
+}
+
+/* Status Dot */
+.status-dot {
+  @apply w-2 h-2 bg-[--color-accent] rounded-full mr-2 shrink-0;
+  box-shadow: 0 0 8px rgba(32, 227, 178, 0.6);
+}
+
+/* Card Title */
+.card-title {
+  @apply text-[--color-text-primary] tracking-wider font-semibold uppercase text-xs m-0;
+}
+
+/* Masonry Layout */
+.masonry {
+  @apply columns-1 sm:columns-2 md:columns-3 gap-4;
+}
+
+.masonry-item {
+  @apply break-inside-avoid mb-4;
+}
+
+/* Chrome/Bento Grid styles */
+.chroma-grid {
+  @apply relative rounded-2xl overflow-hidden;
+}
+
+.chrome-gallery {
+  @apply grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4;
+}
+
+.chrome-tile {
+  @apply relative rounded-2xl overflow-hidden bg-[--color-glass-bg] border border-white/15 shadow-xl backdrop-blur-md saturate-[1.4] transition-all duration-300;
+}
+
+.chrome-tile img {
+  @apply w-full h-[180px] object-cover block transition-transform duration-500;
+}
+
+.chrome-tile:hover img {
+  @apply scale-105;
+}
+
+.chrome-tile::after {
+  content: "";
+  @apply absolute inset-0 bg-gradient-to-b from-white/15 to-transparent/30 mix-blend-screen pointer-events-none;
+}
+
+.footer-grid {
+  @apply grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4;
+}
+
+/* Tech Logo - Global */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon-wrapper {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 245, 255, 0.1),
+    rgba(123, 66, 246, 0.1)
+  );
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  border-radius: 8px;
+  transform: rotate(45deg);
+}
+
+.logo-icon-wrapper i {
+  transform: rotate(-45deg);
+  font-size: 1.2rem;
+  color: #00f5ff; /* Cyan Primary */
+  filter: drop-shadow(0 0 5px #00f5ff);
+}
+
+.logo-text-col {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-text {
+  font-family: "Courier New", monospace;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #fff, #00f5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  background-clip: text;
+}
+
+.logo-tag {
+  font-size: 0.6rem;
+  color: var(--color-text-secondary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
