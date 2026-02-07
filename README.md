@@ -127,7 +127,7 @@ Follow these steps to deploy the GridSense ecosystem locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/ankit-basu/gridsense.git
+git clone https://github.com/Raman-kumar86/gridsense.git
 cd gridsense
 ```
 
@@ -185,18 +185,14 @@ python app.py
   
   ## 👨‍💻 Conceptualized & Developed By
   
-  # *Ankit Basu*
+  # *Raman Kumar*
   *Full Stack Developer | Creative Technologist | AI Engineer*
 
-  <br />
 
-### 🌐 **Connect With Me**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Ankit%20Basu-181717?style=for-the-badge&logo=github)](https://github.com/ankit-basu)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/ankit-basu-4a6774297/)
 
   <br />
   
-  © 2025 Made by Ankit Basu. All Rights Reserved.
+  © 2025 Made by Raman Kumar. All Rights Reserved.
 
 </div>
